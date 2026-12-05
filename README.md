@@ -26,11 +26,13 @@ python3 serve.py --https
 
 1. Abrir no Meta Quest Browser o endereço que o script mostra (`https://...:8443`).
 2. Aceitar o aviso do certificado (*Avançadas*, depois *Continuar*): é criado localmente, só para testes.
-3. Carregar no botão **VR**, no canto inferior direito.
+3. Carregar no botão **VR mode**, no painel do canto superior esquerdo.
 
 Se a página não abrir: confirmar que estão os dois na mesma rede e permitir ligações de entrada ao Python, se o macOS perguntar. Redes de universidade ou de convidados costumam impedir a ligação entre aparelhos; um hotspot do telemóvel resolve. Os modelos 3D dos comandos e das mãos são descarregados de `cdn.aframe.io` (precisam de internet); o resto está no projeto.
 
 ## Como usar
+
+O painel do canto superior esquerdo tem os botões **PC mode** (rato e teclado, o modo inicial) e **VR mode** (entra em VR, com um óculos ou o emulador), e mostra os controlos do modo escolhido.
 
 | Entrada | Teletransporte | Rodar | Carregar num botão |
 | --- | --- | --- | --- |
@@ -72,6 +74,7 @@ Tudo o que se pode declarar está em HTML; o JavaScript trata só do que o HTML 
 - `index.html`: a cena inteira. Ilhas, pilares, jangadas, muralhas, ponte, farol, candeeiros, árvores, montanhas, pirilampos, água, céu, placas, botão de energia, galeria, quiosque, comandos, mãos, arco, alvo, mensagens, sons e animações (água, contornos, jangadas, candeeiros, farol, escurecimento, descida da ponte).
 - `world.js`: as regras do teletransporte (alcance, altura, colisões do arco), em geometria pura.
 - `locomotion.js`: os componentes `obstacle` (lê o tamanho e a posição de cada caixa do HTML), `power-switch` (o botão de energia), `locomotion` (apontar, teletransportar, rodar, objetivos) e `xr-pointer` (comandos e mãos). O rato usa o `cursor` do A-Frame para os botões.
+- `modes.js`: o componente `mode-switch` (botões PC mode / VR mode do painel).
 - `gallery.js`: componentes do Exercício 2 (botões e visualizador).
 - `optimize.js`: o componente `merge-static` junta os objetos que não mudam em poucas malhas, para o óculos ter muito menos para desenhar (também faz pulsar os contornos). O HTML não muda; um elemento animado ou que se esconde em conjunto leva o seu próprio `merge-static`.
 - `realism.js`: `sky-light` (a fotografia do céu ilumina a cena e reflete-se na água) e `static-shadows` (as sombras só são recalculadas quando algo muda de sítio).

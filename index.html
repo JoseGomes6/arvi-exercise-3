@@ -11,6 +11,7 @@
     <script src="gallery.js"></script>
     <script src="optimize.js"></script>
     <script src="realism.js"></script>
+    <script src="modes.js"></script>
   </head>
   <body>
     <a-scene
@@ -20,6 +21,7 @@
       static-shadows
       sky-light="src: #tex-sky; intensity: 1.0; rotation: 180"
       xr-mode-ui="XRMode: vr"
+      mode-switch="panel: #help"
       merge-static
       loading-screen="backgroundColor: #141c33; dotsColor: #ffd873"
       fog="type: linear; color: #8d7079; near: 45; far: 190"
@@ -2328,14 +2330,19 @@
 
     <div id="help">
       <h1>The Lantern Gallery</h1>
+      <div class="modes">
+        <button type="button" data-mode="pc" aria-pressed="true">PC mode</button>
+        <button type="button" data-mode="vr" aria-pressed="false">VR mode</button>
+      </div>
       <ol>
         <li>Cross the old pier</li>
         <li>Get through the garden walls</li>
         <li>Climb the ruins and press the power button</li>
         <li>Cross the bridge and open the gallery</li>
       </ol>
-      <p><strong>Mouse:</strong> drag to look, click the ground to teleport, Q / E to turn</p>
-      <p><strong>VR:</strong> left stick looks left / right; right stick moves the teleport arc forward / back, let go to jump (or trigger / pinch)</p>
+      <p data-help="pc"><strong>PC:</strong> drag to look, click the ground to teleport, Q / E to turn, click the buttons</p>
+      <p data-help="vr" hidden><strong>VR:</strong> left stick looks left / right; right stick moves the teleport arc forward / back, let go to jump (or trigger / pinch)</p>
+      <p class="note" role="status" hidden>VR is not available in this browser. Use a Meta Quest (HTTPS address) or the Immersive Web Emulator.</p>
     </div>
   </body>
 </html>

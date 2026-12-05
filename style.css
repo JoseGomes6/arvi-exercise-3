@@ -28,6 +28,38 @@ body {
   letter-spacing: 0.02em;
 }
 
+#help .modes {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 10px;
+}
+
+#help button {
+  flex: 1;
+  padding: 7px 0;
+  border: 1px solid rgba(255, 216, 115, 0.55);
+  border-radius: 8px;
+  background: transparent;
+  color: #ffd873;
+  font: 600 14px "Palatino", "Palatino Linotype", Georgia, serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#help button[aria-pressed="true"] {
+  background: #ffd873;
+  color: #23193a;
+}
+
+#help .note {
+  color: #ffb199;
+}
+
+/* the panel buttons replace A-Frame's own VR button */
+.a-enter-vr {
+  display: none !important;
+}
+
 #help ol {
   margin: 0 0 8px;
   padding-left: 18px;
